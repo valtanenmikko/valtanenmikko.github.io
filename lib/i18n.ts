@@ -61,8 +61,11 @@ export interface Content {
   skills: {
     label: string;
     title: string;
-    groups: SkillGroup[];
-    extra: SkillGroup[];
+    projectsLabel: string;
+    projects: SkillGroup[];
+    courseworkLabel: string;
+    coursework: SkillGroup[];
+    spoken: SkillGroup;
   };
   contact: {
     label: string;
@@ -236,17 +239,22 @@ const en: Content = {
   skills: {
     label: "Skills",
     title: "What I work with",
-    groups: [
-      { label: "Languages", items: ["Python", "SQL", "JavaScript / TypeScript", "Java"] },
-      { label: "Data platforms", items: ["Databricks", "Delta Lake", "Spark SQL", "PostgreSQL", "DuckDB", "MySQL", "MongoDB"] },
-      { label: "Pipelines & tooling", items: ["Apache Airflow", "Docker", "Git", "GitHub Actions", "Playwright", "REST APIs", "FastAPI"] },
-      { label: "AI & analysis", items: ["Claude API", "Gemini API", "LLM evaluation", "Pandas / NumPy", "scikit-learn", "TensorFlow / Keras"] },
+    projectsLabel: "Used in my projects",
+    projects: [
+      { label: "Languages", items: ["Python", "SQL", "JavaScript / TypeScript"] },
+      { label: "Data platforms", items: ["Databricks", "Delta Lake", "Spark SQL", "DuckDB"] },
+      { label: "Tooling", items: ["Git", "GitHub Actions", "REST APIs", "FastAPI", "Playwright", "Cloudflare"] },
+      { label: "AI", items: ["Claude API", "Gemini API", "LLM evaluation"] },
     ],
-    extra: [
-      { label: "Cloud", items: ["Azure", "AWS", "Cloudflare"] },
-      { label: "Deep learning coursework", items: ["CNNs and EfficientNet fine-tuning", "YOLOv3 / v8 object detection", "LSTM and Seq2Seq models"] },
-      { label: "Spoken languages", items: ["Finnish, native", "English, B2"] },
+    courseworkLabel: "Coursework",
+    coursework: [
+      { label: "Pipelines & databases", items: ["Apache Airflow", "Docker", "PostgreSQL", "MySQL", "MongoDB"] },
+      { label: "Analysis & ML", items: ["Pandas / NumPy", "scikit-learn", "TensorFlow / Keras"] },
+      { label: "Deep learning", items: ["CNNs and EfficientNet fine-tuning", "YOLOv3 / v8 object detection", "LSTM and Seq2Seq models"] },
+      { label: "Cloud", items: ["Azure (Azure Fundamentals)", "AWS"] },
+      { label: "Languages", items: ["Java"] },
     ],
+    spoken: { label: "Spoken languages", items: ["Finnish, native", "English, B2"] },
   },
   contact: {
     label: "Contact",
@@ -418,17 +426,22 @@ const fi: Content = {
   skills: {
     label: "Osaaminen",
     title: "Työkalut",
-    groups: [
-      { label: "Ohjelmointikielet", items: ["Python", "SQL", "JavaScript / TypeScript", "Java"] },
-      { label: "Data-alustat", items: ["Databricks", "Delta Lake", "Spark SQL", "PostgreSQL", "DuckDB", "MySQL", "MongoDB"] },
-      { label: "Putket ja työkalut", items: ["Apache Airflow", "Docker", "Git", "GitHub Actions", "Playwright", "REST APIs", "FastAPI"] },
-      { label: "Tekoäly ja analyysi", items: ["Claude API", "Gemini API", "LLM-arviointi", "Pandas / NumPy", "scikit-learn", "TensorFlow / Keras"] },
+    projectsLabel: "Käytössä projekteissani",
+    projects: [
+      { label: "Ohjelmointikielet", items: ["Python", "SQL", "JavaScript / TypeScript"] },
+      { label: "Data-alustat", items: ["Databricks", "Delta Lake", "Spark SQL", "DuckDB"] },
+      { label: "Työkalut", items: ["Git", "GitHub Actions", "REST APIs", "FastAPI", "Playwright", "Cloudflare"] },
+      { label: "Tekoäly", items: ["Claude API", "Gemini API", "LLM-arviointi"] },
     ],
-    extra: [
-      { label: "Pilvi", items: ["Azure", "AWS", "Cloudflare"] },
-      { label: "Syväoppimisen kurssityöt", items: ["CNN:t ja EfficientNetin hienosäätö", "YOLOv3 / v8 -objektintunnistus", "LSTM- ja Seq2Seq-mallit"] },
-      { label: "Kielitaito", items: ["Suomi, äidinkieli", "Englanti, B2"] },
+    courseworkLabel: "Kurssityöt",
+    coursework: [
+      { label: "Putket ja tietokannat", items: ["Apache Airflow", "Docker", "PostgreSQL", "MySQL", "MongoDB"] },
+      { label: "Analyysi ja ML", items: ["Pandas / NumPy", "scikit-learn", "TensorFlow / Keras"] },
+      { label: "Syväoppiminen", items: ["CNN:t ja EfficientNetin hienosäätö", "YOLOv3 / v8 -objektintunnistus", "LSTM- ja Seq2Seq-mallit"] },
+      { label: "Pilvi", items: ["Azure (Azure Fundamentals)", "AWS"] },
+      { label: "Ohjelmointikielet", items: ["Java"] },
     ],
+    spoken: { label: "Kielitaito", items: ["Suomi, äidinkieli", "Englanti, B2"] },
   },
   contact: {
     label: "Yhteystiedot",
