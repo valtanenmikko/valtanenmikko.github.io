@@ -195,7 +195,7 @@ export default function Projects({ lang }: { lang: Lang }) {
         .card .points { flex: 1; }
         .card-compact { background: transparent; }
         .card-compact .card-summary { flex: 1; font-size: 15.5px; }
-        .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin: 0 0 24px; padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+        .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 0 24px; padding: 16px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
         .facts dd { margin: 0; order: -1; font-family: var(--font-mono), monospace; font-weight: 500; font-size: 26px; line-height: 1.15; color: var(--dark); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
         .facts div { display: flex; flex-direction: column; min-width: 0; }
         .facts dt { font-family: var(--font-sans), sans-serif; font-size: 13px; line-height: 1.35; letter-spacing: 0; margin-top: 4px; overflow-wrap: break-word; hyphens: auto; }

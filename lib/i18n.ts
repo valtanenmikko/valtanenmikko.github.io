@@ -115,18 +115,19 @@ const en: Content = {
       repo: { href: "https://github.com/valtanenmikko/infra-intelligence", label: "Source on GitHub" },
       title: "Tender intelligence for infrastructure contractors",
       summary:
-        "A bid team needs to know which open tenders are worth bidding on, who the competitors are and where competition is thin. This pipeline answers that from public EU procurement data and the Finnish company register.",
+        "A bid team needs to know which open tenders are worth bidding on, who the competitors are and where competition is thin. This pipeline answers that from public EU procurement data, the Finnish company register and open road data.",
       points: [
-        "ELT pipeline on Databricks using the medallion architecture, run daily. Bronze keeps raw data unchanged, Silver cleans it, Gold holds the SQL tables for analysis.",
+        "ELT pipeline on Databricks using the medallion architecture. Bronze keeps raw data unchanged, Silver cleans it, Gold holds the SQL tables for analysis.",
         "Companies are matched by business ID through the PRH register, not by name. Data quality problems I found are fixed in code and documented.",
         "An LLM extracts location, contract period and risk factors from free text. Its output is checked against structured fields the model never sees.",
         "The go/no-go score is computed with fixed weights, and the history factors are backtested on past awards. A bid portfolio planner suggests how many tenders to bid on given limited capacity.",
+        "A radar lists state road maintenance contracts that end within two years, with the current contractor and the expected time of the next competition.",
       ],
       stack: ["Python", "Databricks", "Delta Lake", "Spark SQL", "Unity Catalog", "Gemini API", "REST APIs"],
     },
     pipeline: {
       caption: "Pipeline overview",
-      sources: "EU TED API · PRH API",
+      sources: "EU TED API · PRH API · Väylävirasto",
       bronze: "Raw JSON, incremental MERGE",
       silver: "Typed, deduplicated, resolved by business ID",
       llm: "LLM extraction + evaluation",
@@ -147,7 +148,6 @@ const en: Content = {
         facts: [
           { value: String(turkumove.venues), label: "venues" },
           { value: String(turkumove.categories), label: "sport categories" },
-          { value: "685", label: "visitors / week" },
         ],
         stack: ["JavaScript", "Leaflet.js", "Node.js", "Cloudflare", "SEO"],
         link: { href: "https://turkumove.fi", label: "turkumove.fi" },
@@ -297,18 +297,19 @@ const fi: Content = {
       repo: { href: "https://github.com/valtanenmikko/infra-intelligence", label: "Lähdekoodi GitHubissa" },
       title: "Tarjouskilpailuanalytiikka infraurakoitsijoille",
       summary:
-        "Tarjoustiimin pitää tietää, mihin avoimiin kilpailuihin kannattaa tarjota, ketkä kilpailevat vastaan ja missä kilpailu on vähäistä. Putki vastaa näihin EU:n julkisten hankintojen datasta ja PRH:n yritysrekisteristä.",
+        "Tarjoustiimin pitää tietää, mihin avoimiin kilpailuihin kannattaa tarjota, ketkä kilpailevat vastaan ja missä kilpailu on vähäistä. Putki vastaa näihin EU:n julkisten hankintojen datasta, PRH:n yritysrekisteristä ja Väyläviraston avoimesta tiedatasta.",
       points: [
-        "ELT-putki Databricksissa medallion-arkkitehtuurilla, ajetaan päivittäin. Bronze säilyttää raakadatan muuttumattomana, Silver puhdistaa sen ja Goldissa ovat analyysin SQL-taulut.",
+        "ELT-putki Databricksissa medallion-arkkitehtuurilla. Bronze säilyttää raakadatan muuttumattomana, Silver puhdistaa sen ja Goldissa ovat analyysin SQL-taulut.",
         "Yritykset yhdistetään Y-tunnuksella PRH:n rekisterin kautta, ei nimen perusteella. Löytämäni datan laatuongelmat on korjattu koodissa ja dokumentoitu.",
         "Kielimalli poimii vapaasta tekstistä sijainnin, sopimuskauden ja riskitekijät. Tuloksia verrataan rakenteisiin kenttiin, joita malli ei näe.",
         "Go/no-go-pisteet lasketaan kiinteillä painoilla, ja historiatekijät on testattu aiempia hankintoja vastaan. Tarjousportfolion suunnittelija ehdottaa, montako kilpailua kannattaa tarjota rajallisella kapasiteetilla.",
+        "Tutka näyttää valtion tienhoitourakat, jotka päättyvät kahden vuoden sisällä, sekä nykyisen urakoitsijan ja seuraavan kilpailutuksen arvioidun ajankohdan.",
       ],
       stack: ["Python", "Databricks", "Delta Lake", "Spark SQL", "Unity Catalog", "Gemini API", "REST APIs"],
     },
     pipeline: {
       caption: "Putken rakenne",
-      sources: "EU TED API · PRH API",
+      sources: "EU TED API · PRH API · Väylävirasto",
       bronze: "Raaka-JSON, inkrementaalinen MERGE",
       silver: "Tyypitetty, deduplikoitu, Y-tunnuksella yhdistetty",
       llm: "LLM-poiminta + arviointi",
@@ -329,7 +330,6 @@ const fi: Content = {
         facts: [
           { value: String(turkumove.venues), label: "paikkaa" },
           { value: String(turkumove.categories), label: "lajia" },
-          { value: "685", label: "kävijää / vko" },
         ],
         stack: ["JavaScript", "Leaflet.js", "Node.js", "Cloudflare", "SEO"],
         link: { href: "https://turkumove.fi", label: "turkumove.fi" },

@@ -16,7 +16,7 @@ Kun Actions toimii taas: vaihda Pages-lähteeksi GitHub Actions, ja pushi julkai
 ## Sisältö
 
 - Kaikki tekstit ovat `lib/i18n.ts`:ssä, EN ja FI aina yhdessä. Metakuvaus on `app/layout.tsx`:ssä.
-- `prebuild` hakee TurkuMoven paikkamäärän `turkumove.fi/venues.json`:sta. Cloudflare estää GitHubin palvelimet (403), joten luku päivittyy vain paikallisella buildilla. Aja build ennen julkaisua. "685 visitors / week" on kovakoodattu.
+- `prebuild` hakee TurkuMoven paikkamäärän `turkumove.fi/venues.json`:sta. Cloudflare estää GitHubin palvelimet (403), joten luku päivittyy vain paikallisella buildilla. Aja build ennen julkaisua.
 - Tekstityyli: konkreettista ja lyhyttä, kuin ihmisen kirjoittamaa. Suomeksi uusi lause pisteellä, ei kaksoispisteellä.
 - Saavutettavuus: napautuskohteet vähintään 44 px, AA-kontrastit (`--accent-text`, `--teal-text`), ei vaakavieritystä 390 px:llä.
 - Buildin jälkeen: `find . -path ./node_modules -prune -o -path ./.git -prune -o -path ./.next -prune -o -path ./out -prune -o -type f -empty -print`. Hook luo joskus tyhjiä roskatiedostoja. Poista ne ennen committia.
