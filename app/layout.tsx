@@ -21,12 +21,16 @@ const title = "Mikko Valtanen · Junior Data Engineer";
 const description =
   "Junior data engineer in Turku, Finland. Data pipelines with Python, SQL, Databricks and Airflow. BBA in Data Engineering & AI, Turku UAS 2025. Looking for data engineering and AI roles in Turku (on-site or hybrid) or remote.";
 
+const ogImage = { url: "/og.png", width: 1200, height: 630, alt: title };
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://valtanenmikko.github.io"),
   title,
   description,
   authors: [{ name: "Mikko Valtanen" }],
-  openGraph: { title, description, type: "website" },
-  twitter: { card: "summary", title, description },
+  alternates: { canonical: "/" },
+  openGraph: { title, description, type: "website", url: "/", images: [ogImage] },
+  twitter: { card: "summary_large_image", title, description, images: [ogImage] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
