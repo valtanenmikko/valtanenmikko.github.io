@@ -4,14 +4,13 @@ Mikon portfolio rekrytoijille. Staattinen Next.js-vienti, julkinen repo, osoite 
 
 ## Julkaisu
 
-Actions ei ole käytössä (marraskuusta 2026), joten sivu tulee `gh-pages`-haarasta (Pages: Deploy from a branch). `deploy.yml` on kelvollinen ja odottaa.
+Push `main`iin julkaisee sivun (`deploy.yml`, Pages-lähde GitHub Actions).
 
 1. `npm run lint && npm run build`, sitten `git checkout next-env.d.ts`.
-2. Pushaa `main`.
-3. Kopioi `out/` sisältöineen `gh-pages`-haaraan (orpo, mukana tyhjä `.nojekyll`, muuten `_next` ei lataudu), pushaa se.
-4. Julkaisu on valmis, kun live-sivulta löytyy muutoksen teksti. Pages viivästyy minuutin tai kaksi.
+2. Commitoi myös `lib/turkumove-stats.json`, jos build muutti sitä. Pushaa `main`.
+3. Julkaisu on valmis, kun live-sivulta löytyy muutoksen teksti.
 
-Kun Actions toimii taas: vaihda Pages-lähteeksi GitHub Actions, ja pushi julkaisee itse.
+Jos ajo päättyy tilaan `startup_failure`, syy on todennäköisesti GitHub-tilissä eikä workflow-tiedostossa.
 
 ## Sisältö
 
