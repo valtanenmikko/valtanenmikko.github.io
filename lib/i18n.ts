@@ -95,7 +95,7 @@ const en: Content = {
   },
   hero: {
     role: "Junior Data Engineer",
-    lede: "I build data pipelines with Python and SQL, from API ingestion to analysis-ready tables. Tools include Databricks, Airflow and PostgreSQL.",
+    lede: "I build data pipelines with Python and SQL, from API ingestion to analysis-ready tables. Tools include Databricks, Delta Lake and DuckDB.",
     spec: [
       { label: "Degree", value: "BBA, Data Engineering & AI · Turku UAS, 2025" },
       { label: "Based in", value: "Turku, Finland" },
@@ -282,7 +282,7 @@ const fi: Content = {
   },
   hero: {
     role: "Junior Data Engineer",
-    lede: "Rakennan dataputkia Pythonilla ja SQL:llä, rajapintahausta analyysivalmiisiin tauluihin. Työkaluihin kuuluvat Databricks, Airflow ja PostgreSQL.",
+    lede: "Rakennan dataputkia Pythonilla ja SQL:llä, rajapintahausta analyysivalmiisiin tauluihin. Työkaluihin kuuluvat Databricks, Delta Lake ja DuckDB.",
     spec: [
       { label: "Tutkinto", value: "Tradenomi (AMK), Data Engineering & AI · Turun AMK, 2025" },
       { label: "Sijainti", value: "Turku" },
