@@ -265,7 +265,7 @@ const en: Content = {
     statusDetail: ["Data engineering & AI roles", "Turku · Hybrid · Remote", "Can start immediately"],
     newTab: "(opens in a new tab)",
   },
-  footer: { left: "Mikko Valtanen · 2026", right: "Turku, Finland" },
+  footer: { left: `Mikko Valtanen · ${process.env.BUILD_YEAR}`, right: "Turku, Finland" },
 };
 
 const fi: Content = {
@@ -452,7 +452,7 @@ const fi: Content = {
     statusDetail: ["Data engineering- ja AI-roolit", "Turku · Hybridi · Etätyö", "Voin aloittaa heti"],
     newTab: "(avautuu uuteen välilehteen)",
   },
-  footer: { left: "Mikko Valtanen · 2026", right: "Turku" },
+  footer: { left: `Mikko Valtanen · ${process.env.BUILD_YEAR}`, right: "Turku" },
 };
 
 export const translations: Record<Lang, Content> = { en, fi };
